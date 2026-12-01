@@ -1,9 +1,9 @@
 /* ==========================================================================
-   MEKA DEVELOPS — SAFE INTERACTION ENGINE & MICRO-PHYSICS
-   Zero unsafe innerHTML injection; strict URL validation & GPU motion.
+   MEKA DEVELOPS — DUAL-INVENTION INTERACTION ENGINE
+   Safe DOM construction, 60 FPS physics, and full keyboard/touch craft.
    ========================================================================== */
 
-import { PROJECTS, PROCESS_STAGES, TESTIMONIALS, STUDIO_CONFIG } from './data.js';
+import { PROJECTS, INTENTS, DOSSIER_QUOTE, STUDIO_CONFIG } from './data.js';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,645 +23,646 @@ function isSafeHttpUrl(url) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   1. CALIBRATION CURTAIN
-   -------------------------------------------------------------------------- */
-export function runCalibrationCurtain() {
-  const percentEl = document.getElementById('curtain-percent');
-  const progressEl = document.getElementById('curtain-progress');
+/* Shared reference so both modes can open the Case Study Drawer */
+let openCaseDrawerFn = () => {};
 
-  const finishLoading = () => {
-    document.body.classList.remove('is-loading');
-    document.body.classList.add('is-ready');
+/* --------------------------------------------------------------------------
+   1. DUAL INVENTION MODE SWITCHER (Developing Lens <-> Intent Mirror)
+   -------------------------------------------------------------------------- */
+export function initModeSwitcher(onModeChange) {
+  const lensBtn = document.getElementById('mode-lens-btn');
+  const mirrorBtn = document.getElementById('mode-mirror-btn');
+  const viewLens = document.getElementById('view-lens');
+  const viewMirror = document.getElementById('view-mirror');
+  const modeHint = document.getElementById('active-mode-hint');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function setMode(mode) {
+    const isLens = mode === 'lens';
+    document.documentElement.setAttribute('data-mode', mode);
+
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isLens ? '#F6F2EA' : '#EEF1EC');
+    }
+
+    if (lensBtn && mirrorBtn) {
+      lensBtn.classList.toggle('is-active', isLens);
+      lensBtn.setAttribute('aria-selected', String(isLens));
+      mirrorBtn.classList.toggle('is-active', !isLens);
+      mirrorBtn.setAttribute('aria-selected', String(!isLens));
+    }
+
+    if (viewLens && viewMirror) {
+      viewLens.classList.toggle('is-active', isLens);
+      viewLens.hidden = !isLens;
+      viewMirror.classList.toggle('is-active', !isLens);
+      viewMirror.hidden = isLens;
+    }
+
+    if (modeHint) {
+      modeHint.textContent = isLens
+        ? 'Mode: Developing Lens — Drag divider to inspect'
+        : 'Mode: Intent Mirror — Select a goal & test live proof';
+    }
+
+    if (typeof onModeChange === 'function') {
+      onModeChange(mode);
+    }
+  }
+
+  if (lensBtn) lensBtn.addEventListener('click', () => setMode('lens'));
+  if (mirrorBtn) mirrorBtn.addEventListener('click', () => setMode('mirror'));
+}
+
+/* --------------------------------------------------------------------------
+   2. INVENTION 1: THE DEVELOPING LENS (Blueprint <-> Developed Scrubber)
+   -------------------------------------------------------------------------- */
+export function initDevelopingLens(openBriefFn) {
+  const slidesWrap = document.getElementById('lens-slides');
+  const stage = document.getElementById('lens-stage');
+  const scrubber = document.getElementById('lens-scrubber');
+  const pctLabel = document.getElementById('lens-pct');
+  const presetBtns = document.querySelectorAll('.preset-btn');
+
+  const bpTitle = document.getElementById('bp-title');
+  const bpProblem = document.getElementById('bp-problem');
+  const bpTarget = document.getElementById('bp-target');
+  const bpNotes = document.getElementById('bp-notes');
+
+  const devCategory = document.getElementById('dev-category');
+  const devYear = document.getElementById('dev-year');
+  const devTitle = document.getElementById('dev-title');
+  const devSummary = document.getElementById('dev-summary');
+  const devKpis = document.getElementById('dev-kpis');
+  const devArtifactCard = document.getElementById('dev-artifact-card');
+  const devClient = document.getElementById('dev-client');
+  const devSerif = document.getElementById('dev-serif-accent');
+  const devRole = document.getElementById('dev-role');
+  const devTags = document.getElementById('dev-tags');
+
+  const openCaseBtn = document.getElementById('lens-open-case-btn');
+  const briefBtn = document.getElementById('lens-brief-btn');
+
+  if (!stage || !slidesWrap) return;
+
+  let activeSlideIdx = 0;
+
+  function setExposure(pct) {
+    const clamped = Math.max(4, Math.min(96, Math.round(pct)));
+    stage.style.setProperty('--lens-pos', `${clamped}%`);
+    if (scrubber) scrubber.value = String(clamped);
+    if (pctLabel) pctLabel.textContent = `${clamped}%`;
+
+    presetBtns.forEach((btn) => {
+      const target = Number(btn.dataset.exposure);
+      btn.classList.toggle('is-active', Math.abs(target - clamped) <= 3);
+    });
+  }
+
+  function renderProjectSlide(index) {
+    activeSlideIdx = index;
+    const p = PROJECTS[index];
+    if (!p) return;
+
+    slidesWrap.querySelectorAll('.slide-tab').forEach((tab, idx) => {
+      const active = idx === index;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    // Underlayer: Raw Blueprint
+    if (bpTitle) bpTitle.textContent = p.title;
+    if (bpProblem) bpProblem.textContent = p.problem;
+    if (bpTarget) bpTarget.textContent = p.targetMetric;
+    if (bpNotes) {
+      bpNotes.textContent = '';
+      p.notes.forEach((n) => bpNotes.appendChild(el('li', '', n)));
+    }
+
+    // Overlayer: Developed Reality
+    if (devCategory) devCategory.textContent = p.categoryLabel;
+    if (devYear) devYear.textContent = p.year;
+    if (devTitle) devTitle.textContent = p.title;
+    if (devSummary) devSummary.textContent = p.summary;
+
+    if (devKpis) {
+      devKpis.textContent = '';
+      p.kpis.forEach((k) => {
+        const box = el('div', 'kpi-chip');
+        box.append(el('span', 'micro-label', k.label), el('strong', '', k.value));
+        devKpis.appendChild(box);
+      });
+    }
+
+    if (devArtifactCard) devArtifactCard.style.background = p.gradient;
+    if (devClient) devClient.textContent = p.client;
+    if (devSerif) devSerif.textContent = p.serifAccent;
+    if (devRole) devRole.textContent = p.role;
+
+    if (devTags) {
+      devTags.textContent = '';
+      p.tags.forEach((t) => devTags.appendChild(el('span', 'artifact-tag', t)));
+    }
+  }
+
+  // Build Slide Selector Buttons
+  slidesWrap.textContent = '';
+  PROJECTS.forEach((project, idx) => {
+    const btn = el('button', 'slide-tab', project.shortLabel);
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+    if (idx === 0) btn.classList.add('is-active');
+    btn.addEventListener('click', () => renderProjectSlide(idx));
+    slidesWrap.appendChild(btn);
+  });
+
+  // Exposure Presets
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setExposure(Number(btn.dataset.exposure || 52));
+    });
+  });
+
+  // Range Input Sync (Keyboard & Fine Control)
+  if (scrubber) {
+    scrubber.addEventListener('input', (e) => {
+      setExposure(Number(e.target.value));
+    });
+  }
+
+  // Drag-Anywhere Scrubbing on Optical Stage (Preserving Button Clicks)
+  let dragging = false;
+
+  function updateFromPointer(clientX) {
+    const rect = stage.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+    setExposure(pct);
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, a, input')) return;
+    dragging = true;
+    stage.setPointerCapture(e.pointerId);
+    updateFromPointer(e.clientX);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    updateFromPointer(e.clientX);
+  });
+
+  const endDrag = () => { dragging = false; };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  if (openCaseBtn) openCaseBtn.addEventListener('click', () => openCaseDrawerFn(activeSlideIdx));
+  if (briefBtn) briefBtn.addEventListener('click', openBriefFn);
+
+  renderProjectSlide(0);
+  setExposure(52);
+}
+
+/* --------------------------------------------------------------------------
+   3. INVENTION 2: THE INTENT MIRROR & PLAYABLE PROOF SANDBOX
+   -------------------------------------------------------------------------- */
+export function initIntentMirror() {
+  const intentBtns = document.querySelectorAll('.intent-pill');
+  const storyBox = document.getElementById('mirror-story');
+  const badgeEl = document.getElementById('mirror-badge');
+  const headlineEl = document.getElementById('mirror-headline');
+  const copyEl = document.getElementById('mirror-copy');
+  const metricsEl = document.getElementById('mirror-metrics');
+  const projectChipsEl = document.getElementById('mirror-project-chips');
+
+  function renderIntent(key) {
+    const data = INTENTS[key] || INTENTS.founder;
+    if (badgeEl) badgeEl.textContent = data.badge;
+    if (headlineEl) headlineEl.textContent = data.headline;
+    if (copyEl) copyEl.textContent = data.copy;
+
+    if (metricsEl) {
+      metricsEl.textContent = '';
+      data.metrics.forEach((m) => {
+        const box = el('div', 'mirror-metric-box');
+        box.append(el('span', 'micro-label', m.label), el('strong', '', m.value));
+        metricsEl.appendChild(box);
+      });
+    }
+
+    if (storyBox && !reducedMotion()) {
+      storyBox.classList.remove('is-morphing');
+      void storyBox.offsetWidth;
+      storyBox.classList.add('is-morphing');
+    }
+  }
+
+  intentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.intent || 'founder';
+      intentBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderIntent(key);
+    });
+  });
+
+  if (projectChipsEl) {
+    projectChipsEl.textContent = '';
+    PROJECTS.forEach((p, idx) => {
+      const chip = el('button', 'project-chip-btn', `${p.shortLabel} →`);
+      chip.type = 'button';
+      chip.addEventListener('click', () => openCaseDrawerFn(idx));
+      projectChipsEl.appendChild(chip);
+    });
+  }
+
+  // Sandbox Tabs
+  const sandboxTabs = document.querySelectorAll('.sandbox-tab');
+  const toyPanels = {
+    benchmark: document.getElementById('toy-benchmark'),
+    physics: document.getElementById('toy-physics'),
+    typography: document.getElementById('toy-typography')
   };
 
-  if (reducedMotion()) {
-    finishLoading();
-    return;
-  }
+  let activeToy = 'benchmark';
+  let resizePhysicsFn = () => {};
 
-  let progress = 0;
-  const start = performance.now();
-  const duration = 720;
-
-  function step(now) {
-    const elapsed = now - start;
-    progress = Math.min(1, elapsed / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const pct = Math.round(eased * 100);
-
-    if (percentEl) percentEl.textContent = String(pct).padStart(3, '0') + '%';
-    if (progressEl) progressEl.style.transform = `scaleX(${eased})`;
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      setTimeout(finishLoading, 110);
-    }
-  }
-
-  requestAnimationFrame(step);
-  // Failsafe unlock
-  setTimeout(finishLoading, 1600);
-}
-
-/* --------------------------------------------------------------------------
-   2. SCROLL DEPTH & VELOCITY RIBBON
-   -------------------------------------------------------------------------- */
-export function initScrollAndRibbon() {
-  const depthEl = document.getElementById('scroll-depth');
-  const trackEl = document.getElementById('velocity-track');
-
-  let scrollVelocity = 0;
-  let lastScrollY = window.scrollY;
-  let ribbonX = 0;
-  let rafId = null;
-
-  function updateDepth() {
-    const doc = document.documentElement;
-    const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    const pct = String(Math.round(ratio * 100)).padStart(3, '0');
-    if (depthEl) depthEl.textContent = `DEPTH ${pct}%`;
-
-    const delta = Math.abs(window.scrollY - lastScrollY);
-    scrollVelocity = Math.min(18, scrollVelocity + delta * 0.12);
-    lastScrollY = window.scrollY;
-  }
-
-  function animateRibbon() {
-    if (document.hidden || reducedMotion() || !trackEl) {
-      rafId = null;
-      return;
-    }
-
-    const halfWidth = trackEl.scrollWidth / 2 || 800;
-    ribbonX -= 0.75 + scrollVelocity * 0.45;
-    if (Math.abs(ribbonX) >= halfWidth) {
-      ribbonX += halfWidth;
-    }
-    scrollVelocity *= 0.92;
-    trackEl.style.transform = `translate3d(${ribbonX}px, 0, 0)`;
-    rafId = requestAnimationFrame(animateRibbon);
-  }
-
-  window.addEventListener('scroll', updateDepth, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !rafId && !reducedMotion()) {
-      rafId = requestAnimationFrame(animateRibbon);
-    }
-  });
-
-  updateDepth();
-  if (!reducedMotion() && trackEl) {
-    rafId = requestAnimationFrame(animateRibbon);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   3. CONTEXTUAL CURSOR RETICLE & MAGNETIC ELEMENTS
-   -------------------------------------------------------------------------- */
-export function initCursorAndMagnetics() {
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-  if (!isFinePointer || reducedMotion()) return;
-
-  const reticle = document.getElementById('cursor-reticle');
-  const reticleLabel = reticle ? reticle.querySelector('.cursor-reticle__label') : null;
-
-  let mouseX = -100;
-  let mouseY = -100;
-  let curX = -100;
-  let curY = -100;
-  let reticleRaf = null;
-
-  function tickReticle() {
-    if (document.hidden || !reticle) {
-      reticleRaf = null;
-      return;
-    }
-    curX += (mouseX - curX) * 0.2;
-    curY += (mouseY - curY) * 0.2;
-    reticle.style.transform = `translate3d(${curX + 14}px, ${curY + 14}px, 0)`;
-    reticleRaf = requestAnimationFrame(tickReticle);
-  }
-
-  window.addEventListener('pointermove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (reticle && !reticle.classList.contains('is-active')) {
-      reticle.classList.add('is-active');
-    }
-    if (!reticleRaf) reticleRaf = requestAnimationFrame(tickReticle);
-
-    const target = e.target.closest('[data-cursor]');
-    if (reticle && reticleLabel) {
-      if (target) {
-        reticleLabel.textContent = target.getAttribute('data-cursor') || '';
-        reticle.classList.add('has-label');
-      } else {
-        reticle.classList.remove('has-label');
-      }
-    }
-  }, { passive: true });
-
-  document.addEventListener('mouseleave', () => {
-    if (reticle) reticle.classList.remove('is-active');
-  });
-
-  // Magnetic pull buttons
-  document.querySelectorAll('.magnetic').forEach((item) => {
-    item.addEventListener('pointermove', (e) => {
-      const rect = item.getBoundingClientRect();
-      const relX = (e.clientX - rect.left - rect.width / 2) * 0.22;
-      const relY = (e.clientY - rect.top - rect.height / 2) * 0.22;
-      item.style.transform = `translate3d(${relX}px, ${relY}px, 0)`;
-    });
-
-    item.addEventListener('pointerleave', () => {
-      item.style.transform = 'translate3d(0, 0, 0)';
-    });
-  });
-}
-
-/* --------------------------------------------------------------------------
-   4. SCROLL REVEAL OBSERVER
-   -------------------------------------------------------------------------- */
-export function initRevealObserver() {
-  const items = document.querySelectorAll('.reveal-up');
-  if (!items.length) return;
-
-  if (reducedMotion() || !('IntersectionObserver' in window)) {
-    items.forEach((node) => node.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14 }
-  );
-
-  items.forEach((node) => observer.observe(node));
-}
-
-/* --------------------------------------------------------------------------
-   5. PROJECT VAULT, FLOATING 3D PLATE & CASE STUDY DRAWER
-   -------------------------------------------------------------------------- */
-export function initProjectVault() {
-  const listEl = document.getElementById('vault-list');
-  const filterBtns = document.querySelectorAll('.filter-pill');
-  const floatingPreview = document.getElementById('floating-preview');
-  const floatingVisual = document.getElementById('floating-preview-visual');
-  const floatingCode = document.getElementById('floating-preview-code');
-
-  const drawer = document.getElementById('case-drawer');
-  const drawerBackdrop = document.getElementById('drawer-backdrop');
-  const drawerCloseBtn = document.getElementById('drawer-close-btn');
-  const drawerPlateId = document.getElementById('drawer-plate-id');
-  const drawerBody = document.getElementById('drawer-body');
-
-  if (!listEl) return;
-
-  let activeFilter = 'all';
-  let previewTargetX = 0;
-  let previewTargetY = 0;
-  let previewCurX = 0;
-  let previewCurY = 0;
-  let previewActive = false;
-  let previewRaf = null;
-  let lastFocusedTrigger = null;
-
-  function animatePreview() {
-    if (!previewActive || !floatingPreview || document.hidden || reducedMotion()) {
-      previewRaf = null;
-      return;
-    }
-
-    const dx = previewTargetX - previewCurX;
-    const dy = previewTargetY - previewCurY;
-    previewCurX += dx * 0.14;
-    previewCurY += dy * 0.14;
-
-    const tiltY = Math.max(-10, Math.min(10, dx * 0.12));
-    const tiltX = Math.max(-10, Math.min(10, -dy * 0.12));
-
-    floatingPreview.style.transform =
-      `translate3d(${previewCurX + 28}px, ${previewCurY - 120}px, 0) perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-
-    previewRaf = requestAnimationFrame(animatePreview);
-  }
-
-  function populatePreview(project) {
-    if (!floatingVisual || !floatingCode) return;
-    floatingVisual.style.background = project.gradient;
-    floatingVisual.textContent = '';
-
-    const badge = el('span', 'mono-tag', `${project.year} // ${project.categoryLabel}`);
-    badge.style.color = project.accent;
-
-    const title = el('strong', '', project.title);
-    title.style.fontSize = '1.4rem';
-    title.style.lineHeight = '1.15';
-
-    const kpiHighlight = el('span', 'mono-tag', `${project.kpis[0].label}: ${project.kpis[0].value}`);
-    kpiHighlight.style.color = '#F2EFE9';
-
-    floatingVisual.append(badge, title, kpiHighlight);
-    floatingCode.textContent = project.plateCode;
-  }
-
-  function openDrawer(projectIndex) {
-    const project = PROJECTS[projectIndex];
-    if (!project || !drawer || !drawerBody) return;
-
-    lastFocusedTrigger = document.activeElement;
-    if (drawerPlateId) drawerPlateId.textContent = `${project.plateCode} // ${project.year}`;
-
-    drawerBody.textContent = '';
-
-    // Hero Banner
-    const banner = el('div', 'drawer-hero-banner');
-    banner.style.background = project.gradient;
-    const bannerMeta = el('span', 'mono-tag', `${project.client} — ${project.role}`);
-    bannerMeta.style.color = project.accent;
-    const bannerTitle = el('h2', '', project.title);
-    bannerTitle.id = 'drawer-title';
-    const bannerSummary = el('p', '', project.summary);
-    bannerSummary.style.color = 'var(--ink-secondary)';
-    banner.append(bannerMeta, bannerTitle, bannerSummary);
-
-    // KPI Grid
-    const kpiGrid = el('div', 'drawer-kpis');
-    project.kpis.forEach((kpi) => {
-      const box = el('div', 'drawer-kpi');
-      box.append(el('span', 'mono-tag', kpi.label), el('strong', '', kpi.value));
-      kpiGrid.appendChild(box);
-    });
-
-    // Challenge Section
-    const challengeSec = el('section', 'drawer-section');
-    challengeSec.append(el('h3', '', '01 // The Challenge'), el('p', '', project.challenge));
-
-    // Execution Section
-    const execSec = el('section', 'drawer-section');
-    execSec.append(el('h3', '', '02 // Studio Execution'), el('p', '', project.execution));
-
-    // Deliverables & Stack
-    const stackSec = el('section', 'drawer-section');
-    stackSec.append(el('h3', '', '03 // Deliverables & Architecture'));
-    const tagsWrap = el('div', 'drawer-tags');
-    [...project.deliverables, ...project.tags].forEach((tag) => {
-      tagsWrap.appendChild(el('span', '', tag));
-    });
-    stackSec.appendChild(tagsWrap);
-
-    // Footer Actions & Prev/Next
-    const navFooter = el('div', 'drawer-nav-footer');
-    const linksGroup = el('div', 'hero-actions');
-
-    if (isSafeHttpUrl(project.liveUrl)) {
-      const liveLink = el('a', 'btn-primary', 'Inspect Live Artifact ↗');
-      liveLink.href = project.liveUrl;
-      liveLink.target = '_blank';
-      liveLink.rel = 'noopener noreferrer';
-      linksGroup.appendChild(liveLink);
-    }
-
-    const briefTrigger = el('button', 'btn-ghost', 'Build Something Similar');
-    briefTrigger.type = 'button';
-    briefTrigger.addEventListener('click', () => {
-      closeDrawer();
-      const modalTrigger = document.getElementById('header-brief-btn');
-      if (modalTrigger) modalTrigger.click();
-    });
-    linksGroup.appendChild(briefTrigger);
-
-    const switchGroup = el('div', 'proof-controls');
-    const prevBtn = el('button', 'proof-nav-btn', '←');
-    prevBtn.type = 'button';
-    prevBtn.setAttribute('aria-label', 'Previous Project');
-    prevBtn.addEventListener('click', () => {
-      const prevIdx = (projectIndex - 1 + PROJECTS.length) % PROJECTS.length;
-      openDrawer(prevIdx);
-    });
-
-    const nextBtn = el('button', 'proof-nav-btn', '→');
-    nextBtn.type = 'button';
-    nextBtn.setAttribute('aria-label', 'Next Project');
-    nextBtn.addEventListener('click', () => {
-      const nextIdx = (projectIndex + 1) % PROJECTS.length;
-      openDrawer(nextIdx);
-    });
-    switchGroup.append(prevBtn, el('span', 'mono-tag', 'PLATE NAV'), nextBtn);
-
-    navFooter.append(linksGroup, switchGroup);
-    drawerBody.append(banner, kpiGrid, challengeSec, execSec, stackSec, navFooter);
-
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (drawerCloseBtn) drawerCloseBtn.focus();
-  }
-
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
-      lastFocusedTrigger.focus();
-    }
-  }
-
-  function renderProjects(filter) {
-    listEl.textContent = '';
-
-    const visibleItems = PROJECTS.map((project, idx) => ({ project, idx }))
-      .filter(({ project }) => filter === 'all' || project.category === filter);
-
-    visibleItems.forEach(({ project, idx }) => {
-      const row = el('article', 'vault-row');
-      row.setAttribute('tabindex', '0');
-      row.setAttribute('role', 'button');
-      row.setAttribute('aria-label', `Inspect case study: ${project.title}`);
-      row.setAttribute('data-cursor', 'OPEN CASE');
-
-      const indexCol = el('div', 'vault-row__index', project.plateCode);
-
-      const mainCol = el('div', 'vault-row__main');
-      mainCol.append(el('h3', 'vault-row__title', project.title), el('p', 'vault-row__summary', project.summary));
-
-      const metaCol = el('div', 'vault-row__meta');
-      metaCol.appendChild(el('span', 'mono-tag', `${project.year} // ${project.categoryLabel}`));
-      const tagsRow = el('div', 'vault-row__tags');
-      project.tags.slice(0, 3).forEach((t) => tagsRow.appendChild(el('span', 'vault-row__tag', t)));
-      metaCol.appendChild(tagsRow);
-
-      const ctaCol = el('div', 'vault-row__cta', '→');
-      ctaCol.setAttribute('aria-hidden', 'true');
-
-      // Mobile Inline Preview Strip
-      const mobilePreview = el('div', 'vault-row__mobile-preview');
-      mobilePreview.style.background = project.gradient;
-      mobilePreview.appendChild(
-        el('span', 'mono-tag', `${project.kpis[0].label}: ${project.kpis[0].value}  •  TAP TO OPEN CASE STUDY →`)
-      );
-
-      row.append(indexCol, mainCol, metaCol, ctaCol, mobilePreview);
-
-      // Events
-      row.addEventListener('click', () => openDrawer(idx));
-      row.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openDrawer(idx);
-        }
-      });
-
-      row.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse' || reducedMotion() || !floatingPreview) return;
-        populatePreview(project);
-        previewTargetX = e.clientX;
-        previewTargetY = e.clientY;
-        previewCurX = e.clientX;
-        previewCurY = e.clientY;
-        previewActive = true;
-        floatingPreview.classList.add('is-visible');
-        if (!previewRaf) previewRaf = requestAnimationFrame(animatePreview);
-      });
-
-      row.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || !previewActive) return;
-        previewTargetX = e.clientX;
-        previewTargetY = e.clientY;
-      });
-
-      row.addEventListener('pointerleave', () => {
-        previewActive = false;
-        if (floatingPreview) floatingPreview.classList.remove('is-visible');
-      });
-
-      listEl.appendChild(row);
-    });
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter || 'all';
-      filterBtns.forEach((b) => {
-        const isActive = b === btn;
-        b.classList.toggle('is-active', isActive);
-        b.setAttribute('aria-selected', String(isActive));
-      });
-      renderProjects(activeFilter);
-    });
-  });
-
-  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
-  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
-      closeDrawer();
-    }
-  });
-
-  renderProjects(activeFilter);
-}
-
-/* --------------------------------------------------------------------------
-   6. THE MECHANISM (4-STAGE PROCESS SWITCHBOARD)
-   -------------------------------------------------------------------------- */
-export function initMechanismTabs() {
-  const tabs = document.querySelectorAll('.mech-tab');
-  const panel = document.getElementById('mechanism-panel');
-  if (!tabs.length || !panel) return;
-
-  function renderStage(index) {
-    const stage = PROCESS_STAGES[index];
-    if (!stage) return;
-
-    panel.textContent = '';
-
-    const head = el('div', 'stage-card__head');
-    head.append(el('span', 'mono-tag', stage.code), el('span', 'mono-tag', stage.duration));
-
-    const body = el('div', '');
-    const title = el('h3', 'stage-card__title', stage.title);
-    const desc = el('p', 'stage-card__desc', stage.description);
-
-    const deliverables = el('div', 'stage-deliverables');
-    stage.deliverables.forEach((item) => deliverables.appendChild(el('span', '', item)));
-
-    body.append(title, desc, deliverables);
-
-    // Crisp Calibration SVG Progress Indicator
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 32');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.style.width = '100%';
-    svg.style.height = '32px';
-
-    const bgLine = document.createElementNS(svgNS, 'line');
-    bgLine.setAttribute('x1', '0');
-    bgLine.setAttribute('y1', '16');
-    bgLine.setAttribute('x2', '400');
-    bgLine.setAttribute('y2', '16');
-    bgLine.setAttribute('stroke', 'rgba(242,239,233,0.14)');
-    bgLine.setAttribute('stroke-width', '2');
-
-    const activeLine = document.createElementNS(svgNS, 'line');
-    const progressWidth = ((index + 1) / PROCESS_STAGES.length) * 400;
-    activeLine.setAttribute('x1', '0');
-    activeLine.setAttribute('y1', '16');
-    activeLine.setAttribute('x2', String(progressWidth));
-    activeLine.setAttribute('y2', '16');
-    activeLine.setAttribute('stroke', '#FF3B1D');
-    activeLine.setAttribute('stroke-width', '2');
-
-    const dot = document.createElementNS(svgNS, 'circle');
-    dot.setAttribute('cx', String(Math.max(12, progressWidth - 6)));
-    dot.setAttribute('cy', '16');
-    dot.setAttribute('r', '5');
-    dot.setAttribute('fill', '#FF3B1D');
-
-    svg.append(bgLine, activeLine, dot);
-    panel.append(head, body, svg);
-  }
-
-  tabs.forEach((tab) => {
+  sandboxTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const idx = Number(tab.dataset.stage || 0);
-      tabs.forEach((t) => {
+      activeToy = tab.dataset.toy || 'benchmark';
+      sandboxTabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      renderStage(idx);
+
+      Object.entries(toyPanels).forEach(([name, panel]) => {
+        if (!panel) return;
+        const show = name === activeToy;
+        panel.hidden = !show;
+        panel.classList.toggle('is-active', show);
+      });
+
+      if (activeToy === 'physics') {
+        resizePhysicsFn();
+      }
     });
   });
 
-  renderStage(0);
-}
+  // Toy 1: Speed Benchmark Toggle
+  const benchStage = document.getElementById('bench-stage');
+  const benchBtns = document.querySelectorAll('.bench-btn');
+  const fcpBar = document.getElementById('bench-fcp-bar');
+  const fcpVal = document.getElementById('bench-fcp-val');
+  const fpsBar = document.getElementById('bench-fps-bar');
+  const fpsVal = document.getElementById('bench-fps-val');
+  const sizeBar = document.getElementById('bench-size-bar');
+  const sizeVal = document.getElementById('bench-size-val');
+  const previewText = document.getElementById('bench-preview-text');
 
-/* --------------------------------------------------------------------------
-   7. CLIENT SIGNALS (TESTIMONIALS)
-   -------------------------------------------------------------------------- */
-export function initProofSwitcher() {
-  const stage = document.getElementById('proof-stage');
-  const counter = document.getElementById('proof-counter');
-  const prevBtn = document.getElementById('proof-prev');
-  const nextBtn = document.getElementById('proof-next');
-  if (!stage) return;
+  function setBenchEngine(engine) {
+    if (!benchStage) return;
+    benchStage.setAttribute('data-engine', engine);
+    const isMeka = engine === 'meka';
 
-  let currentIndex = 0;
+    if (fcpBar) fcpBar.style.width = isMeka ? '96%' : '28%';
+    if (fcpVal) fcpVal.textContent = isMeka ? '0.4s' : '3.8s';
 
-  function renderProof(idx) {
-    const item = TESTIMONIALS[idx];
-    if (!item) return;
+    if (fpsBar) fpsBar.style.width = isMeka ? '100%' : '32%';
+    if (fpsVal) fpsVal.textContent = isMeka ? '60 FPS' : '18 FPS';
 
-    stage.textContent = '';
-    const quote = el('blockquote', 'proof-quote', item.quote);
-    const meta = el('div', 'proof-meta');
+    if (sizeBar) sizeBar.style.width = isMeka ? '94%' : '22%';
+    if (sizeVal) sizeVal.textContent = isMeka ? 'Zero Bloat' : '2.4 MB JS';
 
-    const authorBox = el('div', 'proof-author');
-    authorBox.append(el('strong', '', item.author), el('span', '', item.role));
-
-    const impact = el('div', 'proof-impact', item.impact);
-    meta.append(authorBox, impact);
-
-    stage.append(quote, meta);
-    if (counter) {
-      counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(TESTIMONIALS.length).padStart(2, '0')}`;
+    if (previewText) {
+      previewText.textContent = isMeka
+        ? 'Hover card: Crisp 60 FPS GPU-composited response'
+        : 'Hover card: Noticeable frame-step lag & layout jitter';
     }
   }
 
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      currentIndex = (currentIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
-      renderProof(currentIndex);
+  benchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const eng = btn.dataset.engine || 'meka';
+      benchBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      setBenchEngine(eng);
+    });
+  });
+  setBenchEngine('meka');
+
+  // Toy 2: Tactile Spring Physics Field (Canvas)
+  const physicsCanvas = document.getElementById('physics-toy-canvas');
+  const scatterBtn = document.getElementById('physics-scatter-btn');
+
+  if (physicsCanvas) {
+    const ctx = physicsCanvas.getContext('2d');
+    const nodes = [];
+    const pointer = { x: -999, y: -999, active: false };
+    let rafId = null;
+    let cw = 0;
+    let ch = 0;
+
+    function buildNodes() {
+      nodes.length = 0;
+      const cols = 6;
+      const rows = 4;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const homeX = ((c + 1) / (cols + 1)) * cw;
+          const homeY = ((r + 1) / (rows + 1)) * ch;
+          nodes.push({
+            homeX,
+            homeY,
+            x: homeX,
+            y: homeY,
+            vx: 0,
+            vy: 0,
+            accent: (r + c) % 5 === 0
+          });
+        }
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = physicsCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width;
+      ch = rect.height;
+      physicsCanvas.width = Math.floor(cw * dpr);
+      physicsCanvas.height = Math.floor(ch * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNodes();
+      drawPhysics();
+    }
+
+    resizePhysicsFn = resizeCanvas;
+
+    function drawPhysics() {
+      if (!ctx || !cw || !ch) return;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#C94A29';
+      const inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink-primary').trim() || '#13201C';
+
+      nodes.forEach((n) => {
+        if (pointer.active && !reducedMotion()) {
+          const dx = n.x - pointer.x;
+          const dy = n.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 1) {
+            const force = (110 - dist) * 0.09;
+            n.vx += (dx / dist) * force;
+            n.vy += (dy / dist) * force;
+          }
+        }
+
+        // Spring back to origin
+        n.vx += (n.homeX - n.x) * 0.08;
+        n.vy += (n.homeY - n.y) * 0.08;
+        n.vx *= 0.84;
+        n.vy *= 0.84;
+        n.x += n.vx;
+        n.y += n.vy;
+
+        // Tether line
+        ctx.strokeStyle = 'rgba(19, 32, 28, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(n.homeX, n.homeY);
+        ctx.lineTo(n.x, n.y);
+        ctx.stroke();
+
+        // Node circle
+        ctx.fillStyle = n.accent ? accentColor : inkColor;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.accent ? 5.5 : 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function tickPhysics() {
+      if (document.hidden || reducedMotion() || toyPanels.physics?.hidden) {
+        rafId = null;
+        return;
+      }
+      drawPhysics();
+      rafId = requestAnimationFrame(tickPhysics);
+    }
+
+    function startPhysicsLoop() {
+      if (!rafId && !document.hidden && !reducedMotion() && !toyPanels.physics?.hidden) {
+        rafId = requestAnimationFrame(tickPhysics);
+      }
+    }
+
+    physicsCanvas.addEventListener('pointermove', (e) => {
+      const rect = physicsCanvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+      startPhysicsLoop();
+    });
+
+    physicsCanvas.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+
+    if (scatterBtn) {
+      scatterBtn.addEventListener('click', () => {
+        nodes.forEach((n) => {
+          n.vx += (Math.random() - 0.5) * 34;
+          n.vy += (Math.random() - 0.5) * 34;
+        });
+        startPhysicsLoop();
+      });
+    }
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && activeToy === 'physics') {
+        startPhysicsLoop();
+      }
+    });
+
+    // Expose hook when switching into physics tab
+    const origResize = resizePhysicsFn;
+    resizePhysicsFn = () => {
+      origResize();
+      startPhysicsLoop();
+    };
+  }
+
+  // Toy 3: Live Typography Proportion Slider
+  const typeSlider = document.getElementById('type-scale-slider');
+  const typeSample = document.getElementById('type-lab-sample');
+  const typeReadout = document.getElementById('type-scale-readout');
+
+  if (typeSlider && typeSample) {
+    typeSlider.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      typeSample.style.setProperty('--type-scale', String(val));
+      if (typeReadout) typeReadout.textContent = `${val.toFixed(2)}x`;
     });
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % TESTIMONIALS.length;
-      renderProof(currentIndex);
-    });
-  }
-
-  renderProof(currentIndex);
+  renderIntent('founder');
+  return { refreshPhysicsCanvas: () => resizePhysicsFn() };
 }
 
 /* --------------------------------------------------------------------------
-   8. MOBILE DRAWER, BRIEF MODAL, CLOCK & CLIPBOARD UTILITIES
+   4. CASE STUDY DRAWER, DOSSIER MODAL & BRIEF BUILDER
    -------------------------------------------------------------------------- */
-export function initUtilitiesAndBrief() {
-  // Mobile Menu
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
+export function initDrawersAndBrief() {
+  const drawer = document.getElementById('case-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const drawerClose = document.getElementById('drawer-close-btn');
+  const drawerPlate = document.getElementById('drawer-plate-id');
+  const drawerBody = document.getElementById('drawer-body');
 
-  function setMobileMenu(open) {
-    if (!menuBtn || !mobileDrawer) return;
-    mobileDrawer.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
+  const dossierModal = document.getElementById('dossier-modal');
+  const dossierOpen = document.getElementById('open-dossier-btn');
+  const dossierBackdrop = document.getElementById('dossier-backdrop');
+  const dossierClose = document.getElementById('dossier-close-btn');
+  const dossierQuote = document.getElementById('dossier-quote');
+  const dossierPrint = document.getElementById('dossier-print-btn');
+  const dossierToBrief = document.getElementById('dossier-to-brief-btn');
 
-  if (menuBtn && mobileDrawer) {
-    menuBtn.addEventListener('click', () => {
-      setMobileMenu(!mobileDrawer.classList.contains('is-open'));
-    });
+  const briefModal = document.getElementById('brief-modal');
+  const briefOpen = document.getElementById('open-brief-btn');
+  const briefBackdrop = document.getElementById('brief-backdrop');
+  const briefClose = document.getElementById('brief-close-btn');
+  const briefForm = document.getElementById('brief-form');
+  const copyBriefBtn = document.getElementById('copy-brief-btn');
+  const briefStatus = document.getElementById('brief-status');
 
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-  }
+  if (dossierQuote) dossierQuote.textContent = DOSSIER_QUOTE;
 
-  // Brief Modal
-  const modal = document.getElementById('brief-modal');
-  const modalBackdrop = document.getElementById('brief-backdrop');
-  const modalClose = document.getElementById('brief-close-btn');
-  const openTriggers = [
-    document.getElementById('header-brief-btn'),
-    document.getElementById('mobile-brief-btn'),
-    document.getElementById('shutter-brief-btn')
-  ].filter(Boolean);
+  let lastFocus = null;
 
-  function openModal() {
+  function openModal(modal, focusTarget) {
     if (!modal) return;
-    setMobileMenu(false);
+    lastFocus = document.activeElement;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    const firstInput = document.getElementById('brief-name');
-    if (firstInput) firstInput.focus();
+    if (focusTarget) focusTarget.focus();
   }
 
-  function closeModal() {
+  function closeModal(modal) {
     if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
-  openTriggers.forEach((btn) => btn.addEventListener('click', openModal));
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-      closeModal();
+  function openCaseDrawer(projectIdx) {
+    const p = PROJECTS[projectIdx];
+    if (!p || !drawer || !drawerBody) return;
+
+    lastFocus = document.activeElement;
+    if (drawerPlate) drawerPlate.textContent = `${p.plateCode} · ${p.year}`;
+    drawerBody.textContent = '';
+
+    const hero = el('div', 'drawer-hero');
+    hero.style.background = p.gradient;
+    const hTitle = el('h2', '', p.title);
+    hTitle.id = 'drawer-title';
+    hero.append(
+      el('span', 'micro-label', `${p.client} · ${p.role}`),
+      hTitle,
+      el('p', '', p.summary)
+    );
+    hero.querySelector('.micro-label').style.color = 'rgba(246, 242, 234, 0.8)';
+
+    const kpis = el('div', 'drawer-kpis');
+    p.kpis.forEach((k) => {
+      const box = el('div', 'drawer-kpi');
+      box.append(el('span', 'micro-label', k.label), el('strong', '', k.value));
+      kpis.appendChild(box);
+    });
+
+    const secChallenge = el('section', 'drawer-block');
+    secChallenge.append(el('h3', '', 'The Challenge'), el('p', '', p.challenge));
+
+    const secExec = el('section', 'drawer-block');
+    secExec.append(el('h3', '', 'Studio Execution'), el('p', '', p.execution));
+
+    const secTags = el('section', 'drawer-block');
+    secTags.append(el('h3', '', 'Architecture & Deliverables'));
+    const tagsWrap = el('div', 'drawer-tags');
+    [...p.deliverables, ...p.tags].forEach((t) => tagsWrap.appendChild(el('span', '', t)));
+    secTags.appendChild(tagsWrap);
+
+    const footer = el('div', 'drawer-footer');
+    const leftActs = el('div', 'brief-actions');
+
+    if (isSafeHttpUrl(p.liveUrl)) {
+      const liveBtn = el('a', 'btn-solid', 'View Live Artifact ↗');
+      liveBtn.href = p.liveUrl;
+      liveBtn.target = '_blank';
+      liveBtn.rel = 'noopener noreferrer';
+      leftActs.appendChild(liveBtn);
     }
+
+    const buildBtn = el('button', 'btn-outline', 'Start Similar Project');
+    buildBtn.type = 'button';
+    buildBtn.addEventListener('click', () => {
+      closeModal(drawer);
+      openModal(briefModal, document.getElementById('brief-name'));
+    });
+    leftActs.appendChild(buildBtn);
+
+    const navActs = el('div', 'brief-actions');
+    const prevBtn = el('button', 'btn-outline btn-outline--sm', '← Prev');
+    prevBtn.type = 'button';
+    prevBtn.addEventListener('click', () => openCaseDrawer((projectIdx - 1 + PROJECTS.length) % PROJECTS.length));
+
+    const nextBtn = el('button', 'btn-outline btn-outline--sm', 'Next →');
+    nextBtn.type = 'button';
+    nextBtn.addEventListener('click', () => openCaseDrawer((projectIdx + 1) % PROJECTS.length));
+    navActs.append(prevBtn, nextBtn);
+
+    footer.append(leftActs, navActs);
+    drawerBody.append(hero, kpis, secChallenge, secExec, secTags, footer);
+
+    openModal(drawer, drawerClose);
+  }
+
+  openCaseDrawerFn = openCaseDrawer;
+
+  if (drawerClose) drawerClose.addEventListener('click', () => closeModal(drawer));
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => closeModal(drawer));
+
+  if (dossierOpen) dossierOpen.addEventListener('click', () => openModal(dossierModal, dossierClose));
+  if (dossierClose) dossierClose.addEventListener('click', () => closeModal(dossierModal));
+  if (dossierBackdrop) dossierBackdrop.addEventListener('click', () => closeModal(dossierModal));
+  if (dossierPrint) dossierPrint.addEventListener('click', () => window.print());
+  if (dossierToBrief) {
+    dossierToBrief.addEventListener('click', () => {
+      closeModal(dossierModal);
+      openModal(briefModal, document.getElementById('brief-name'));
+    });
+  }
+
+  const openBriefFn = () => openModal(briefModal, document.getElementById('brief-name'));
+  if (briefOpen) briefOpen.addEventListener('click', openBriefFn);
+  if (briefClose) briefClose.addEventListener('click', () => closeModal(briefModal));
+  if (briefBackdrop) briefBackdrop.addEventListener('click', () => closeModal(briefModal));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (drawer?.classList.contains('is-open')) closeModal(drawer);
+    if (dossierModal?.classList.contains('is-open')) closeModal(dossierModal);
+    if (briefModal?.classList.contains('is-open')) closeModal(briefModal);
   });
 
-  // Single-Select Brief Chips
+  // Brief Chips
   document.querySelectorAll('.brief-chips').forEach((group) => {
     group.addEventListener('click', (e) => {
       const chip = e.target.closest('.brief-chip');
@@ -671,11 +672,6 @@ export function initUtilitiesAndBrief() {
     });
   });
 
-  // Brief Form Submit & Copy
-  const briefForm = document.getElementById('brief-form');
-  const copyBriefBtn = document.getElementById('copy-brief-btn');
-  const briefStatus = document.getElementById('brief-status');
-
   function buildBriefText() {
     const scope = document.querySelector('#scope-chips .is-selected')?.dataset.value || 'Flagship Website';
     const timeline = document.querySelector('#timeline-chips .is-selected')?.dataset.value || '2–4 Weeks';
@@ -684,7 +680,7 @@ export function initUtilitiesAndBrief() {
     const notes = document.getElementById('brief-notes')?.value.trim() || '';
 
     return {
-      subject: `Project Signal from ${name} — ${scope}`,
+      subject: `Project Brief from ${name} — ${scope}`,
       body: `Studio Brief for ${STUDIO_CONFIG.name}\n\nName: ${name}\nEmail: ${email}\nScope: ${scope}\nTimeline: ${timeline}\n\nVision & Goals:\n${notes}`
     };
   }
@@ -693,9 +689,8 @@ export function initUtilitiesAndBrief() {
     briefForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const { subject, body } = buildBriefText();
-      const mailtoUrl = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-      if (briefStatus) briefStatus.textContent = 'DISPATCH READY — EMAIL CLIENT OPENED ✓';
+      window.location.href = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (briefStatus) briefStatus.textContent = 'Ready — Email client opened.';
     });
   }
 
@@ -704,50 +699,35 @@ export function initUtilitiesAndBrief() {
       const { body } = buildBriefText();
       try {
         await navigator.clipboard.writeText(body);
-        if (briefStatus) briefStatus.textContent = 'BRIEF COPIED TO CLIPBOARD ✓';
+        if (briefStatus) briefStatus.textContent = 'Formatted brief copied to clipboard.';
       } catch {
-        if (briefStatus) briefStatus.textContent = 'SELECT & COPY YOUR NOTES ABOVE.';
+        if (briefStatus) briefStatus.textContent = 'Please copy your notes manually.';
       }
     });
   }
 
-  // Copy Direct Studio Email
+  // Footer Email Copy & Year
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const copyBadge = document.getElementById('copy-badge');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.dataset.email || STUDIO_CONFIG.email;
+      const addr = copyEmailBtn.dataset.email || STUDIO_CONFIG.email;
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(addr);
         copyEmailBtn.classList.add('is-copied');
-        if (copyBadge) copyBadge.textContent = 'COPIED ✓';
+        if (copyBadge) copyBadge.textContent = 'Copied';
         setTimeout(() => {
           copyEmailBtn.classList.remove('is-copied');
-          if (copyBadge) copyBadge.textContent = 'CLICK TO COPY';
-        }, 2400);
+          if (copyBadge) copyBadge.textContent = 'Copy';
+        }, 2200);
       } catch {
-        window.location.href = `mailto:${email}`;
+        window.location.href = `mailto:${addr}`;
       }
     });
   }
 
-  // Print Studio Dossier
-  const printBtn = document.getElementById('dossier-print-btn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
-  }
-
-  // Footer Year & Live Clock
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const clockEl = document.getElementById('studio-clock');
-  function updateClock() {
-    if (!clockEl || document.hidden) return;
-    const now = new Date();
-    const formatted = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    clockEl.textContent = `STUDIO TIME ${formatted}`;
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
+  return { openBriefFn };
 }
