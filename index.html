@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meka develops — Kinetic Digital Atelier &amp; Engineering Studio</title>
+  <meta name="description" content="Meka develops is an independent digital atelier crafting high-velocity web platforms, interactive experiences, and precision-engineered products.">
+  <meta name="theme-color" content="#0B0B0C">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Meka develops — Kinetic Digital Atelier">
+  <meta property="og:description" content="Precision-engineered web platforms, kinetic interfaces, and bespoke digital artifacts.">
+  <meta property="og:type" content="website">
+
+  <!-- Typography: Monumental Sans + Editorial Serif Italic + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Zero-Build Stylesheets -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/motion.css">
+
+  <!-- Native ES Module Entry -->
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body class="is-loading">
+
+  <!-- Custom Contextual Cursor Reticle (Desktop Pointer Only) -->
+  <div id="cursor-reticle" class="cursor-reticle" aria-hidden="true">
+    <span class="cursor-reticle__dot"></span>
+    <span class="cursor-reticle__label"></span>
+  </div>
+
+  <!-- Choreographed Studio Calibration Curtain -->
+  <div id="atelier-curtain" class="atelier-curtain" aria-hidden="true">
+    <div class="atelier-curtain__inner">
+      <div class="atelier-curtain__meta">
+        <span class="mono-tag">CALIBRE // MEKA-01</span>
+        <span class="mono-tag" id="curtain-percent">000%</span>
+      </div>
+      <div class="atelier-curtain__bar">
+        <span class="atelier-curtain__progress" id="curtain-progress"></span>
+      </div>
+      <div class="atelier-curtain__brand">MEKA DEVELOPS</div>
+    </div>
+  </div>
+
+  <!-- Precision Chronometer Header -->
+  <header class="atelier-header" id="site-header">
+    <div class="atelier-header__left">
+      <a href="#hero" class="brand-lockup magnetic" data-cursor="TOP">
+        <svg class="brand-crosshair" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M9 1V4.5M9 13.5V17M1 9H4.5M13.5 9H17" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="9" cy="9" r="1.5" fill="var(--accent-vermilion)"/>
+        </svg>
+        <span class="brand-lockup__name">MEKA DEVELOPS<sup aria-hidden="true">®</sup></span>
+      </a>
+
+      <div class="telemetry-pill" aria-label="Studio Availability">
+        <span class="telemetry-pill__pulse" aria-hidden="true"></span>
+        <span class="mono-tag">OPEN FOR COMMISSIONS</span>
+        <span class="telemetry-pill__divider" aria-hidden="true">/</span>
+        <span class="mono-tag" id="scroll-depth">DEPTH 000%</span>
+      </div>
+    </div>
+
+    <nav class="atelier-nav" aria-label="Primary Navigation">
+      <a href="#vault" class="nav-link" data-split="Vault"><span>Vault</span></a>
+      <a href="#mechanism" class="nav-link" data-split="Mechanism"><span>Mechanism</span></a>
+      <a href="#dossier" class="nav-link" data-split="Dossier"><span>Dossier</span></a>
+      <a href="#proof" class="nav-link" data-split="Proof"><span>Proof</span></a>
+      <button type="button" class="btn-signal magnetic" id="header-brief-btn" data-cursor="BRIEF">
+        <span class="btn-signal__dot" aria-hidden="true"></span>
+        <span>Initiate Project</span>
+      </button>
+    </nav>
+
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
+      <span>MENU</span>
+      <span class="mobile-menu-btn__bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="#vault" class="mobile-drawer__link">01 — Project Vault</a>
+      <a href="#mechanism" class="mobile-drawer__link">02 — The Mechanism</a>
+      <a href="#dossier" class="mobile-drawer__link">03 — Studio Dossier</a>
+      <a href="#proof" class="mobile-drawer__link">04 — Client Proof</a>
+      <button type="button" class="btn-signal btn-signal--large" id="mobile-brief-btn">
+        <span class="btn-signal__dot" aria-hidden="true"></span>
+        <span>Initiate Project</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="main-content">
+
+    <!-- 01. HERO: THE CALIBRATION BENCH -->
+    <section id="hero" class="hero-bench">
+      <canvas id="aperture-canvas" class="aperture-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-bench__grid">
+        <div class="hero-bench__top-meta reveal-up">
+          <span class="mono-tag">ATELIER INDEX // 2026 EDITION</span>
+          <span class="mono-tag">INTERACTIVE DIGITAL ENGINEERING</span>
+        </div>
+
+        <div class="hero-bench__center">
+          <p class="hero-kicker reveal-up">
+            <span class="kicker-line" aria-hidden="true"></span>
+            WE ARCHITECT HIGH-VELOCITY WEBSITES &amp; DIGITAL PRODUCTS
+          </p>
+
+          <h1 class="hero-title" aria-label="Precision Engineered Digital Artifacts">
+            <span class="hero-title__mask"><span class="hero-title__line">PRECISION</span></span>
+            <span class="hero-title__mask"><span class="hero-title__line hero-title__line--serif">Engineered</span></span>
+            <span class="hero-title__mask"><span class="hero-title__line">DIGITAL <em class="hero-accent">ARTIFACTS.</em></span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bench__bottom">
+          <div class="hero-manifesto reveal-up">
+            <p>
+              <strong>Meka develops</strong> is an independent creative engineering studio turning complex concepts into tactile, 60&nbsp;FPS web experiences that command attention and convert.
+            </p>
+            <div class="hero-actions">
+              <a href="#vault" class="btn-primary magnetic" data-cursor="EXPLORE">
+                <span>Inspect Project Vault</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </a>
+              <a href="#dossier" class="btn-ghost magnetic" data-cursor="READ">
+                <span>Studio Dossier</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="hero-specs reveal-up" aria-label="Studio Benchmarks">
+            <div class="hero-specs__item">
+              <dt class="mono-tag">PERFORMANCE STD</dt>
+              <dd>98+ Lighthouse</dd>
+            </div>
+            <div class="hero-specs__item">
+              <dt class="mono-tag">MOTION ENGINE</dt>
+              <dd>60 FPS Native</dd>
+            </div>
+            <div class="hero-specs__item">
+              <dt class="mono-tag">DELIVERY SCOPE</dt>
+              <dd>Design → Ship</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="mono-tag">MOVE CURSOR TO CALIBRATE APERTURE</span>
+        <span class="hero-scroll-cue__line"></span>
+      </div>
+    </section>
+
+    <!-- 02. VELOCITY CAPABILITIES RIBBON -->
+    <section class="velocity-ribbon" aria-label="Studio Capabilities">
+      <div class="velocity-ribbon__track" id="velocity-track">
+        <div class="velocity-ribbon__group">
+          <span>CREATIVE ENGINEERING</span><span class="sep" aria-hidden="true">◆</span>
+          <span>INTERACTION ARCHITECTURE</span><span class="sep" aria-hidden="true">◆</span>
+          <span>FULL-STACK PLATFORMS</span><span class="sep" aria-hidden="true">◆</span>
+          <span>DESIGN SYSTEMS</span><span class="sep" aria-hidden="true">◆</span>
+          <span>CANVAS &amp; MOTION PHYSICS</span><span class="sep" aria-hidden="true">◆</span>
+          <span>CONVERSION CRAFT</span><span class="sep" aria-hidden="true">◆</span>
+        </div>
+        <div class="velocity-ribbon__group" aria-hidden="true">
+          <span>CREATIVE ENGINEERING</span><span class="sep">◆</span>
+          <span>INTERACTION ARCHITECTURE</span><span class="sep">◆</span>
+          <span>FULL-STACK PLATFORMS</span><span class="sep">◆</span>
+          <span>DESIGN SYSTEMS</span><span class="sep">◆</span>
+          <span>CANVAS &amp; MOTION PHYSICS</span><span class="sep">◆</span>
+          <span>CONVERSION CRAFT</span><span class="sep">◆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. THE PROJECT VAULT (DEVELOPING PLATES) -->
+    <section id="vault" class="section-vault">
+      <div class="section-header">
+        <div class="section-header__meta">
+          <span class="mono-tag">01 // SELECTED ARCHIVE</span>
+          <h2 class="section-title">The Project <em>Vault</em></h2>
+        </div>
+
+        <div class="vault-filters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All Plates</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="platform">Web Platforms</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="interactive">Interactive Motion</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="system">Product Systems</button>
+        </div>
+      </div>
+
+      <!-- Populated dynamically by scripts/main.js with full case-study triggers -->
+      <div id="vault-list" class="vault-list" aria-live="polite">
+        <noscript>
+          <p class="mono-tag">Enable JavaScript to inspect interactive studio plates and live case studies.</p>
+        </noscript>
+      </div>
+
+      <!-- Floating 3D-Inertial Preview Plate (Desktop Hover) -->
+      <div id="floating-preview" class="floating-preview" aria-hidden="true">
+        <div class="floating-preview__frame">
+          <div class="floating-preview__canvas" id="floating-preview-visual"></div>
+          <div class="floating-preview__footer">
+            <span class="mono-tag" id="floating-preview-code">PLATE 01</span>
+            <span class="mono-tag">OPEN CASE STUDY →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. THE MECHANISM (PROCESS & TECHNICAL CRAFT) -->
+    <section id="mechanism" class="section-mechanism">
+      <div class="section-header">
+        <div class="section-header__meta">
+          <span class="mono-tag">02 // OPERATING PRINCIPLE</span>
+          <h2 class="section-title">How Meka <em>Develops</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Every engagement runs through a four-stage mechanical discipline—eliminating guesswork between concept sketches and production velocity.
+        </p>
+      </div>
+
+      <div class="mechanism-grid">
+        <div class="mechanism-tabs" role="tablist" aria-label="Studio Process Stages">
+          <button type="button" class="mech-tab is-active" role="tab" aria-selected="true" data-stage="0">
+            <span class="mono-tag">STAGE 01</span>
+            <span class="mech-tab__title">Blueprint &amp; Psychology</span>
+            <span class="mech-tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="mech-tab" role="tab" aria-selected="false" data-stage="1">
+            <span class="mono-tag">STAGE 02</span>
+            <span class="mech-tab__title">Kinetic Prototyping</span>
+            <span class="mech-tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="mech-tab" role="tab" aria-selected="false" data-stage="2">
+            <span class="mono-tag">STAGE 03</span>
+            <span class="mech-tab__title">Precision Engineering</span>
+            <span class="mech-tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="mech-tab" role="tab" aria-selected="false" data-stage="3">
+            <span class="mono-tag">STAGE 04</span>
+            <span class="mech-tab__title">Calibration &amp; Launch</span>
+            <span class="mech-tab__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="mechanism-stage-panel" id="mechanism-panel" role="tabpanel">
+          <!-- Populated dynamically by scripts/interactions.js -->
+        </div>
+      </div>
+
+      <!-- Technical Stack & Capabilities Matrix -->
+      <div class="stack-matrix" aria-label="Technical Capabilities">
+        <article class="stack-card">
+          <span class="mono-tag">01 / INTERFACE</span>
+          <h3>Frontend Craft</h3>
+          <p>Semantic HTML5, Modern CSS Grid &amp; Layers, Vanilla ES Modules, React, Next.js, TypeScript.</p>
+        </article>
+        <article class="stack-card">
+          <span class="mono-tag">02 / KINETICS</span>
+          <h3>Motion &amp; Shaders</h3>
+          <p>60 FPS Canvas Physics, SVG Choreography, WebGL / Three.js, Spring Transitions, Scroll Kinematics.</p>
+        </article>
+        <article class="stack-card">
+          <span class="mono-tag">03 / ARCHITECTURE</span>
+          <h3>Systems &amp; Backend</h3>
+          <p>Node.js, Edge Workers, REST &amp; GraphQL APIs, PostgreSQL, Headless CMS, Design Token Systems.</p>
+        </article>
+        <article class="stack-card">
+          <span class="mono-tag">04 / VELOCITY</span>
+          <h3>Audit &amp; Scale</h3>
+          <p>Core Web Vitals Tuning, WCAG Accessibility, SEO Schema, Edge CDN Deployment, Analytics.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. STUDIO DOSSIER & PHILOSOPHY -->
+    <section id="dossier" class="section-dossier">
+      <div class="dossier-layout">
+        <div class="dossier-sticky">
+          <span class="mono-tag">03 // STUDIO DOSSIER</span>
+          <h2 class="section-title">Built for brands that refuse to look <em>templated.</em></h2>
+          <p class="dossier-lead">
+            Most websites fail in the first 50 milliseconds because they feel assembled from generic blocks. <strong>Meka develops</strong> treats every digital product as an original instrument—balancing expressive editorial design with ruthless engineering discipline.
+          </p>
+          <div class="dossier-actions">
+            <button type="button" class="btn-primary magnetic" id="dossier-print-btn" data-cursor="PRINT">
+              <span>Print / Save Studio Dossier</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dossier-specs">
+          <div class="dossier-block">
+            <span class="mono-tag">ENGAGEMENT MODELS</span>
+            <ul class="dossier-list">
+              <li>
+                <strong>Flagship Brand &amp; Product Website</strong>
+                <span>End-to-end creative direction, custom motion engineering, and edge deployment.</span>
+              </li>
+              <li>
+                <strong>Interactive Web Application</strong>
+                <span>High-responsiveness dashboards, custom design systems, and real-time tooling.</span>
+              </li>
+              <li>
+                <strong>Technical &amp; Motion Overhaul</strong>
+                <span>Transforming sluggish legacy builds into fluid, 95+ Lighthouse experiences.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dossier-block dossier-block--metrics">
+            <div class="metric-tile">
+              <span class="metric-tile__num">40+</span>
+              <span class="mono-tag">PRODUCTION LAUNCHES</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile__num">&lt;0.8s</span>
+              <span class="mono-tag">AVG FIRST PAINT</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile__num">100%</span>
+              <span class="mono-tag">BESPOKE CODEBASE</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile__num">24H</span>
+              <span class="mono-tag">DIRECT RESPONSE SLA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. VERIFIED CLIENT PROOF -->
+    <section id="proof" class="section-proof">
+      <div class="section-header">
+        <div class="section-header__meta">
+          <span class="mono-tag">04 // FIELD VERIFICATION</span>
+          <h2 class="section-title">Client <em>Signals</em></h2>
+        </div>
+        <div class="proof-controls">
+          <button type="button" class="proof-nav-btn" id="proof-prev" aria-label="Previous Testimonial">←</button>
+          <span class="mono-tag" id="proof-counter">01 / 03</span>
+          <button type="button" class="proof-nav-btn" id="proof-next" aria-label="Next Testimonial">→</button>
+        </div>
+      </div>
+
+      <div class="proof-stage" id="proof-stage" aria-live="polite">
+        <!-- Populated dynamically by scripts/interactions.js -->
+      </div>
+    </section>
+
+    <!-- 07. PEAK-END RITUAL: THE COMMISSION SHUTTER -->
+    <section id="commission" class="section-commission">
+      <div class="commission-frame">
+        <div class="commission-frame__top">
+          <span class="mono-tag">05 // INITIATE TRANSMISSION</span>
+          <span class="mono-tag">STUDIO DISPATCH // WORLDWIDE</span>
+        </div>
+
+        <h2 class="commission-title">
+          Have an ambitious build? <br>
+          Let’s <em>develop</em> it right.
+        </h2>
+
+        <div class="commission-shutter-box">
+          <button type="button" class="shutter-trigger magnetic" id="shutter-brief-btn" data-cursor="UNLOCK">
+            <span class="shutter-trigger__ring" aria-hidden="true"></span>
+            <span class="shutter-trigger__core">
+              <span class="mono-tag">OPEN STUDIO BRIEF</span>
+              <strong>Configure Project Signal →</strong>
+            </span>
+          </button>
+
+          <div class="commission-direct">
+            <span class="mono-tag">DIRECT STUDIO CHANNEL</span>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="hello@mekadevelops.com">
+              <span id="copy-email-text">hello@mekadevelops.com</span>
+              <span class="mono-tag copy-badge" id="copy-badge">CLICK TO COPY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Atelier Footer -->
+  <footer class="atelier-footer">
+    <div class="atelier-footer__left">
+      <span class="mono-tag">© <span id="footer-year">2026</span> MEKA DEVELOPS — ALL RIGHTS RESERVED</span>
+      <span class="mono-tag" id="studio-clock">LOCAL TIME --:--:--</span>
+    </div>
+
+    <div class="atelier-footer__links">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn ↗</a>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-link">X / Twitter ↗</a>
+      <a href="#hero" class="footer-link" id="back-to-top">Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Case Study Drawer -->
+  <aside id="case-drawer" class="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="case-drawer__backdrop" id="drawer-backdrop"></div>
+    <div class="case-drawer__panel">
+      <div class="case-drawer__topbar">
+        <span class="mono-tag" id="drawer-plate-id">PLATE // 01</span>
+        <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Case Study">
+          <span>CLOSE</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="case-drawer__body" id="drawer-body">
+        <!-- Populated dynamically when a project plate is selected -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive Project Brief Modal -->
+  <div id="brief-modal" class="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" aria-hidden="true">
+    <div class="brief-modal__backdrop" id="brief-backdrop"></div>
+    <div class="brief-modal__panel">
+      <div class="brief-modal__header">
+        <div>
+          <span class="mono-tag">MEKA DEVELOPS // TRANSMISSION DISPATCH</span>
+          <h2 id="brief-modal-title">Configure Your Project Brief</h2>
+        </div>
+        <button type="button" class="drawer-close-btn" id="brief-close-btn" aria-label="Close Brief Builder">✕</button>
+      </div>
+
+      <form id="brief-form" class="brief-form">
+        <div class="brief-field">
+          <label class="mono-tag">01. WHAT ARE WE DEVELOPING?</label>
+          <div class="brief-chips" id="scope-chips">
+            <button type="button" class="brief-chip is-selected" data-value="Flagship Website">Flagship Website</button>
+            <button type="button" class="brief-chip" data-value="Web Application">Web Application</button>
+            <button type="button" class="brief-chip" data-value="Interactive Experience">Interactive Experience</button>
+            <button type="button" class="brief-chip" data-value="Performance Overhaul">Performance Overhaul</button>
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label class="mono-tag">02. TARGET TIMELINE</label>
+          <div class="brief-chips" id="timeline-chips">
+            <button type="button" class="brief-chip is-selected" data-value="2–4 Weeks">2–4 Weeks</button>
+            <button type="button" class="brief-chip" data-value="1–2 Months">1–2 Months</button>
+            <button type="button" class="brief-chip" data-value="Ongoing Partner">Ongoing Partner</button>
+          </div>
+        </div>
+
+        <div class="brief-row">
+          <div class="brief-field">
+            <label for="brief-name" class="mono-tag">03. YOUR NAME</label>
+            <input id="brief-name" type="text" required placeholder="Alex Rivera">
+          </div>
+          <div class="brief-field">
+            <label for="brief-email" class="mono-tag">04. YOUR EMAIL</label>
+            <input id="brief-email" type="email" required placeholder="alex@company.com">
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label for="brief-notes" class="mono-tag">05. PROJECT VISION &amp; GOALS</label>
+          <textarea id="brief-notes" rows="3" required placeholder="Tell Meka develops what we're building and what success looks like..."></textarea>
+        </div>
+
+        <div class="brief-form__actions">
+          <button type="submit" class="btn-primary">
+            <span>Transmit Brief via Email →</span>
+          </button>
+          <button type="button" class="btn-ghost" id="copy-brief-btn">
+            <span>Copy Formatted Brief</span>
+          </button>
+        </div>
+        <p class="mono-tag brief-status" id="brief-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
