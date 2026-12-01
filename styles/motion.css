@@ -1,244 +1,99 @@
 /* ==========================================================================
-   MEKA DEVELOPS — KINETIC CHOREOGRAPHY & MICRO-INTERACTIONS
-   GPU-composited transform & opacity transitions only
+   MEKA DEVELOPS — BEHAVIORAL MOTION & BENCHMARK PHYSICS
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. CALIBRATION CURTAIN & HERO ENTRANCE CHOREOGRAPHY
-   -------------------------------------------------------------------------- */
-body.is-loading {
-  overflow: hidden;
+/* Smooth Crossfade Between Dual Inventions */
+.invention-view.is-active {
+  animation: view-enter 380ms var(--ease-atelier) both;
 }
 
-.atelier-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  background: var(--bg-obsidian);
-  display: grid;
-  place-items: center;
-  padding: var(--gutter);
-  transition: transform 820ms var(--ease-atelier), opacity 600ms ease;
-}
-
-body.is-ready .atelier-curtain {
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-.atelier-curtain__inner {
-  width: min(460px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.atelier-curtain__meta {
-  display: flex;
-  justify-content: space-between;
-}
-
-.atelier-curtain__bar {
-  width: 100%;
-  height: 2px;
-  background: var(--rule-hairline);
-  overflow: hidden;
-}
-
-.atelier-curtain__progress {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent-vermilion);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 120ms linear;
-}
-
-.atelier-curtain__brand {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-}
-
-/* Masked Line-by-Line Hero Typography Reveal */
-.hero-title__line {
-  transform: translateY(115%);
-  transition: transform 950ms var(--ease-atelier);
-}
-
-body.is-ready .hero-title__mask:nth-child(1) .hero-title__line {
-  transform: translateY(0);
-  transition-delay: 180ms;
-}
-
-body.is-ready .hero-title__mask:nth-child(2) .hero-title__line {
-  transform: translateY(0);
-  transition-delay: 290ms;
-}
-
-body.is-ready .hero-title__mask:nth-child(3) .hero-title__line {
-  transform: translateY(0);
-  transition-delay: 400ms;
-}
-
-/* Scroll / Entrance Staggered Reveals */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 700ms var(--ease-atelier), transform 800ms var(--ease-atelier);
-}
-
-.reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   2. NAVIGATION SPLIT-TEXT SWAP & PRECISION ROTATIONS
-   -------------------------------------------------------------------------- */
-.nav-link span {
-  display: inline-block;
-  transition: transform 320ms var(--ease-atelier), color 220ms ease;
-}
-
-.nav-link::after {
-  content: attr(data-split);
-  position: absolute;
-  left: 0;
-  top: 100%;
-  color: var(--accent-vermilion);
-  transition: transform 320ms var(--ease-atelier);
-}
-
-.nav-link:hover span {
-  transform: translateY(-100%);
-}
-
-.nav-link:hover::after {
-  transform: translateY(-100%);
-}
-
-.brand-crosshair {
-  animation: spin-slow 16s linear infinite;
-}
-
-.shutter-trigger__ring {
-  animation: spin-slow 12s linear infinite;
-}
-
-.telemetry-pill__pulse {
-  animation: signal-pulse 2.2s ease-in-out infinite;
-}
-
-/* --------------------------------------------------------------------------
-   3. CUSTOM CONTEXTUAL CURSOR RETICLE
-   -------------------------------------------------------------------------- */
-.cursor-reticle {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: var(--z-cursor);
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  opacity: 0;
-  transform: translate3d(-100px, -100px, 0);
-  transition: opacity 220ms ease;
-}
-
-.cursor-reticle.is-active {
-  opacity: 1;
-}
-
-.cursor-reticle__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent-vermilion);
-  background: rgba(255, 59, 29, 0.25);
-  transition: transform 240ms var(--ease-atelier), background 200ms ease;
-}
-
-.cursor-reticle.has-label .cursor-reticle__dot {
-  transform: scale(1.65);
-  background: var(--accent-vermilion);
-}
-
-.cursor-reticle__label {
-  padding: 0.24rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: var(--ink-alabaster);
-  color: var(--bg-obsidian);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 180ms ease, transform 240ms var(--ease-atelier);
-}
-
-.cursor-reticle.has-label .cursor-reticle__label {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Magnetic element smooth return */
-.magnetic {
-  transition: transform 320ms var(--ease-atelier);
-  will-change: transform;
-}
-
-/* --------------------------------------------------------------------------
-   4. KEYFRAMES & REDUCED MOTION / TOUCH OVERRIDES
-   -------------------------------------------------------------------------- */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes signal-pulse {
-  0%, 100% {
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
     opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
+    transform: translateY(0);
   }
 }
 
-/* Pause decorative motion when tab is hidden via JS class */
-body.is-tab-hidden .brand-crosshair,
-body.is-tab-hidden .shutter-trigger__ring,
-body.is-tab-hidden .telemetry-pill__pulse {
-  animation-play-state: paused;
+/* Artifact Gentle Elevation */
+.artifact-card {
+  transition: transform 420ms var(--ease-atelier), box-shadow 420ms var(--ease-atelier);
 }
 
-/* Disable custom cursor & floating preview on touch devices */
-@media (hover: none), (pointer: coarse) {
-  .cursor-reticle,
-  .floating-preview {
+.artifact-card:hover {
+  transform: translateY(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   TOY 1 BEHAVIORAL CONTRAST: SLUGGISH TEMPLATE VS. MEKA 60 FPS ENGINE
+   -------------------------------------------------------------------------- */
+.bench-preview-card {
+  transition: transform 280ms var(--ease-atelier), border-color 220ms ease, background 220ms ease;
+}
+
+/* Meka Engine: Crisp, instantaneous tactile lift */
+.bench-stage[data-engine="meka"] .bench-preview-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--accent);
+}
+
+/* Sluggish Template: Intentional stepped frame-drop jitter to prove the difference */
+.bench-stage[data-engine="template"] .bench-fill {
+  background: #8C8A84;
+  transition: width 1200ms steps(5);
+}
+
+.bench-stage[data-engine="template"] .bench-preview-card {
+  transition: transform 650ms steps(4);
+}
+
+.bench-stage[data-engine="template"] .bench-preview-card:hover {
+  transform: translateX(12px) translateY(3px);
+}
+
+/* Intent Mirror Content Refresh Transition */
+.mirror-story.is-morphing {
+  animation: story-morph 320ms var(--ease-atelier);
+}
+
+@keyframes story-morph {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print Layout for Studio Dossier */
+@media print {
+  .studio-bar,
+  .workspace,
+  .studio-footer,
+  .drawer,
+  #brief-modal {
     display: none !important;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .atelier-curtain {
-    display: none;
-  }
-
-  .hero-title__line,
-  .reveal-up {
+  #dossier-modal,
+  #dossier-modal .modal__panel {
+    position: static !important;
+    visibility: visible !important;
     opacity: 1 !important;
     transform: none !important;
+    width: 100% !important;
+    max-height: none !important;
+    border: none !important;
   }
 
-  .brand-crosshair,
-  .shutter-trigger__ring,
-  .telemetry-pill__pulse {
-    animation: none !important;
+  #dossier-modal .modal__backdrop,
+  #dossier-modal .close-pill,
+  #dossier-modal .dossier-footer {
+    display: none !important;
   }
 }
