@@ -1,33 +1,28 @@
 /* ==========================================================================
-   MEKA DEVELOPS — NATIVE ES MODULE ENTRY POINT
+   MEKA DEVELOPS — DUAL-INVENTION ENTRY POINT
    ========================================================================== */
 
-import { initAperture } from './aperture.js';
 import {
-  runCalibrationCurtain,
-  initScrollAndRibbon,
-  initCursorAndMagnetics,
-  initRevealObserver,
-  initProjectVault,
-  initMechanismTabs,
-  initProofSwitcher,
-  initUtilitiesAndBrief
+  initModeSwitcher,
+  initDevelopingLens,
+  initIntentMirror,
+  initDrawersAndBrief
 } from './interactions.js';
 
-function bootstrapAtelier() {
-  runCalibrationCurtain();
-  initAperture('aperture-canvas');
-  initScrollAndRibbon();
-  initCursorAndMagnetics();
-  initRevealObserver();
-  initProjectVault();
-  initMechanismTabs();
-  initProofSwitcher();
-  initUtilitiesAndBrief();
+function bootstrapStudio() {
+  const { openBriefFn } = initDrawersAndBrief();
+  initDevelopingLens(openBriefFn);
+  const { refreshPhysicsCanvas } = initIntentMirror();
+
+  initModeSwitcher((mode) => {
+    if (mode === 'mirror') {
+      refreshPhysicsCanvas();
+    }
+  });
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootstrapAtelier);
+  document.addEventListener('DOMContentLoaded', bootstrapStudio);
 } else {
-  bootstrapAtelier();
+  bootstrapStudio();
 }
